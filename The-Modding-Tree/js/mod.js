@@ -1,5 +1,5 @@
 let modInfo = {
-	name: "The Multiplyverse Tree",
+	name: "The Multiplyverse Treejkl",
 	author: "Temtyy",
 	pointsName: "points",
 	modFiles: ["layers.js", "tree.js"],
