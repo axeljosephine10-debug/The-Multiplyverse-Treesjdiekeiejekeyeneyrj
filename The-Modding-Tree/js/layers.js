@@ -310,7 +310,8 @@ addLayer("u", {
         0: {
             requirementDescription: "First universe point",
             effectDescription: "Reset the universe, nerfing your point gain but unlocking something new.",
-            tooltip() {if (!hasMilestone("u", 4)) return "Multiplier effect is square rooted and divided by two. Multiplier exponent is multiplied by 1.90. Unlock a new layer."; else return "Point gain is square rooted and divided by two. Multiplier exponent is multiplied by 0.75. Unlock a new layer."},
+            tooltip() {if (!hasMilestone("u", 4)) return "Multiplier effect is square rooted and divided by two. Multiplier exponent is multiplied by 1.90. Unlock a new layer."; else return "Point gain is square rooted and divided by two. Multiplier exponent is multiplied by 10
+				. Unlock a new layer."},
             done() { return player.u.points.gte(1) }
         },
         1: {
@@ -330,7 +331,7 @@ addLayer("u", {
         3: {
             requirementDescription: "Fourth universe point",
             effectDescription: "Reset the universe, nerfing your point gain again but unlocking something new.",
-            tooltip: "Multiplier and prestige point effect is raised by 0.5. And uhh, disregard whatever was on the new prestige upgrades, it's now under a softcap. Unlock a new layer.",
+            tooltip: "Multiplier and prestige point effect is raised by 2.5. And uhh, disregard whatever was on the new prestige upgrades, it's now under a softcap. Unlock a new layer.",
             done() { return player.u.points.gte(4) },
             unlocked() {return hasMilestone("u", 2)}
         },
@@ -386,7 +387,7 @@ addLayer("au", {
     baseResource: "points", // Name of resource prestige is based on
     baseAmount() {return player.points}, // Get the current amount of baseResource
     type: "normal",
-    exponent: new Decimal(2.5e-2),
+    exponent: new Decimal(0.5),
     gainMult() { // Calculate the multiplier for main currency from bonuses
         mult = new Decimal(1)
         if (hasUpgrade("au", 11)) mult = mult.mul(2)
@@ -488,7 +489,7 @@ addLayer("au", {
             description() {return "Multiply automation point gain based on automation point gain. Effect: " + format(upgradeEffect("au", 25))},
             cost: new Decimal(100),
             unlocked() {return hasUpgrade("au", 24)},
-            tooltip: "Formula: log2(AU points + 1) + 1",
+            tooltip: "Formula: log0.001(AU points + 1) + 1",
             effect() {
                 return player.au.points.add(1).log2().add(1)
             }
@@ -778,7 +779,10 @@ addLayer("p", {
         },
         14: {
             title: "Why am I so weak?",
-            description: "Multiply multiplication points by 1.25.",
+            description: "Multiply multiplication points by 493939393030394949393
+				
+		.",
+			
             cost: new Decimal(8),
             unlocked() {return hasUpgrade("p", 13)}
         },
