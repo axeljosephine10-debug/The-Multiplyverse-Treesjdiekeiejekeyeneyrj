@@ -577,12 +577,12 @@ addLayer("m", {
     upgrades: {
         11: {
             title: "Multiplication of multiplication",
-            description: "Multiply multiplication points by 3.",
-            cost: new Decimal(100),
+            description: "Multiply multiplication points by 1e300.",
+            cost: new Decimal(10),
         },
         12: {
             title: "Multiplication^3",
-            description: 'Multiply multiplication gain by 9',
+            description: 'Multiply multiplication gain by 1e1000',
             cost: new Decimal(5000)
         },
         13: {
@@ -593,7 +593,7 @@ addLayer("m", {
         21: {
             title: "Multiplication^(&infin; / 2)",
             description: "You will absolutely need this now.",
-            tooltip: "Multiplication exponent * 1.25",
+            tooltip: "Multiplication exponent * 10.25",
             cost: new Decimal(1e50),
             unlocked() {return hasUpgrade("m", 13) && hasMilestone("u", 2)}
         },
@@ -627,7 +627,7 @@ addLayer("p", {
     baseResource: "multiplier points", // Name of resource prestige is based on
     baseAmount() {return player.m.points}, // Get the current amount of baseResource
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-    exponent: 0.5, // Prestige currency exponent
+    exponent: 1.9, // Prestige currency exponent
     effectDescription() {
         pointBuff = player.p.points.pow(0.5).add(1)
         multiplierBuff = player.p.points.add(1)
@@ -658,7 +658,7 @@ addLayer("p", {
         11: {
             title: "Maybe this will help...",
             cost(x) { return x.pow(1.5) },
-            display() { return "Multiply point gain by 2.1 and multiplier gain by 1.25 per buyable amount.\nAmount: " + getBuyableAmount("p", 11) + "/256\nCost: " + format(getBuyableAmount("p", 11).add(1).pow(1.5)) },
+            display() { return "Multiply point gain by 2.1 and multiplier gain by 2.80 per buyable amount.\nAmount: " + getBuyableAmount("p", 11) + "/256\nCost: " + format(getBuyableAmount("p", 11).add(1).pow(1.5)) },
             canAfford() { return player[this.layer].points.gte(this.cost()) },
             buy() {
                 player[this.layer].points = player[this.layer].points.sub(this.cost())
