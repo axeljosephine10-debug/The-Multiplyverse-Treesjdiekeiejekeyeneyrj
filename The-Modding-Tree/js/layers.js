@@ -266,7 +266,7 @@ addLayer("d", {
                 ["display-text", function() {
                     text = ""
                     if (getClickableState(this.layer, 11) == "" || getClickableState(this.layer, 11) == "Normal") text = text + "<h2>The standard way to play the game.</h2><br>"
-                    if (getClickableState(this.layer, 11) == "NG+") text = text + "<h2>The easier way to play the game.</h2><br><br><h3>Your points are <b>never lower</b> than 0.5.<br><br>Your point gain is <b>raised</b> by 1.05 after <b>all</b> effects.</h3><br>"
+                    if (getClickableState(this.layer, 11) == "NG+") text = text + "<h2>The easier way to play the game.</h2><br><br><h3>Your points are <b>never lower</b> than 0.5.<br><br>Your point gain is <b>raised</b> by 5.00 after <b>all</b> effects.</h3><br>"
                     if (getClickableState(this.layer, 11) == "NG++") text = text + "<h2>The (almost) easiest way to play the game.</h2><br><br><h3>Your points are <b>never lower</b> than 1.<br><br>Your point gain is <b>raised</b> by 1.1 after <b>all</b> effects.<br><br>Your point gain is <b>multiplied</b> by 2 after everything.</h3>"
                     if (getClickableState(this.layer, 11) == "NG+++") text = text + "<h1>The easiest way to play the game.</h1><br><h5>WARNING! This makes the game end really fast and removes almost all fun!</h5><br><br><h3>Your points are <b>never lower</b> than 2.5.<br><br>Your point gain is <b>raised</b> by 1.15 after <b>all</b> effects.<br><br>Your point gain is <b>multiplied</b> by 3 after everything.<br><br>All layer resources gain is <b>multiplied</b> by 2.</h3>"
                     return text
@@ -310,13 +310,13 @@ addLayer("u", {
         0: {
             requirementDescription: "First universe point",
             effectDescription: "Reset the universe, nerfing your point gain but unlocking something new.",
-            tooltip() {if (!hasMilestone("u", 4)) return "Multiplier effect is square rooted and divided by two. Multiplier exponent is multiplied by 0.75. Unlock a new layer."; else return "Point gain is square rooted and divided by two. Multiplier exponent is multiplied by 0.75. Unlock a new layer."},
+            tooltip() {if (!hasMilestone("u", 4)) return "Multiplier effect is square rooted and divided by two. Multiplier exponent is multiplied by 1.90. Unlock a new layer."; else return "Point gain is square rooted and divided by two. Multiplier exponent is multiplied by 0.75. Unlock a new layer."},
             done() { return player.u.points.gte(1) }
         },
         1: {
             requirementDescription: "Second universe point",
             effectDescription: "Reset the universe, nerfing your point gain but unlocking something new.",
-            tooltip() {if (!hasMilestone("u", 4)) return "Multiplier and prestige point effect is raised by 0.75. Unlock a new challenge."; else return "Point gain is raised by 0.75. Unlock a new challenge."},
+            tooltip() {if (!hasMilestone("u", 4)) return "Multiplier and prestige point effect is raised by 1.80. Unlock a new challenge."; else return "Point gain is raised by 0.75. Unlock a new challenge."},
             done() { return player.u.points.gte(2) },
             unlocked() {return hasMilestone("u", 0)}
         },
