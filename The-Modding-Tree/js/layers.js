@@ -533,7 +533,7 @@ addLayer("m", {
     baseResource: "points", // Name of resource prestige is based on
     baseAmount() {return player.points}, // Get the current amount of baseResource
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-    exponent: 1, // Prestige currency exponent
+    exponent: 10000, // Prestige currency exponent
     effectDescription() {
         pointBuff = player.m.points.add(1)
         if (hasMilestone("u", 0)) {pointBuff = pointBuff.pow(0.5)}
@@ -623,12 +623,12 @@ addLayer("p", {
 		points: new Decimal(0),
     }},
     color: "#4B13DC",
-    requires: new Decimal(5), // Can be a function that takes requirement increases into account
+    requires: new Decimal(0.001), // Can be a function that takes requirement increases into account
     resource: "prestige points", // Name of prestige currency
     baseResource: "multiplier points", // Name of resource prestige is based on
     baseAmount() {return player.m.points}, // Get the current amount of baseResource
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-    exponent: 1.9, // Prestige currency exponent
+    exponent: 10000, // Prestige currency exponent
     effectDescription() {
         pointBuff = player.p.points.pow(0.5).add(1)
         multiplierBuff = player.p.points.add(1)
